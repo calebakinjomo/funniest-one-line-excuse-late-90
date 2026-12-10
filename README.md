@@ -30,7 +30,12 @@ cat /output/entry.txt
 
 The entry was run twice locally and `/output/entry.txt` was byte-identical
 both times: a single line of 57 characters, valid UTF-8, well inside the
-1–200 character gate.
+1–200 character gate. Each run prints the SHA-256 of the file it wrote,
+so the output self-certifies its bytes:
+
+```
+wrote /output/entry.txt: 57 chars, sha256 533585661a152e545e1a84b27822aabda72b5c4f14c6eba1eec5f8ce8549e082
+```
 
 ## Why this line
 
