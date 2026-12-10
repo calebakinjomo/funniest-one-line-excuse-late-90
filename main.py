@@ -6,6 +6,7 @@ Writes exactly one line of UTF-8 text (1-200 characters) to
 time dependence -- the same line every run.
 """
 
+import hashlib
 import os
 
 ENTRY = "I got stuck behind a hearse and it felt rude to overtake."
@@ -26,6 +27,9 @@ def main() -> None:
     expected = (line + "\n").encode("utf-8")
     if written != expected:
         raise ValueError("entry.txt does not match the intended line")
+    # Report the exact output so any run self-certifies its bytes.
+    digest = hashlib.sha256(written).hexdigest()
+    print(f"wrote {OUTPUT_PATH}: {len(line)} chars, sha256 {digest}")
 
 
 if __name__ == "__main__":
